@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice AI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-frame">
+    <!-- Header -->
+    <div class="npc-header">
+      <div class="npc-portrait">
+        <span class="npc-icon">&#x1F4AC;</span>
+      </div>
+      <div class="npc-info">
+        <h1 class="npc-name">Voice AI</h1>
+        <p class="npc-sub">Speech → Inworld LLM → voice</p>
+      </div>
+      <div class="badges">
+        <span class="badge aai">AssemblyAI</span>
+        <span class="badge iw">Inworld</span>
+        <span class="badge rime">Rime</span>
+      </div>
+    </div>
+
+    <!-- Dialogue area -->
+    <div class="dialogue-scroll" id="dialogue">
+      <div class="msg npc">Say or type something — I’ll reply with voice.</div>
+    </div>
+
+    <!-- Live transcript preview -->
+    <div class="transcript-bar" id="transcriptBar">
+      <span class="transcript-label">Hearing:</span>
+      <span class="transcript-text" id="liveTranscript">&nbsp;</span>
+    </div>
+
+    <!-- Input row -->
+    <div class="input-area">
+      <button class="mic-btn" id="micBtn" title="Hold to talk">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="1" width="6" height="12" rx="3"/>
+          <path d="M5 10a7 7 0 0 0 14 0"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+        </svg>
+      </button>
+      <input type="text" id="textInput" placeholder="Type or click mic to speak..." autocomplete="off" />
+      <button class="send-btn" id="sendBtn">&#x27A4;</button>
+    </div>
+
+    <!-- Status bar -->
+    <div class="status-bar">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Initializing...</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

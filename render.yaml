@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: voice-ai-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: ASSEMBLYAI_API_KEY
+        sync: false
+      - key: RIME_API_KEY
+        sync: false
+      - key: RIME_SPEAKER
+        value: marsh
+      - key: RIME_MODEL
+        value: arcana
+      - key: INWORLD_API_KEY
+        sync: false
+      - key: INWORLD_API_SECRET
+        sync: false
+      - key: INWORLD_WORKSPACE
+        sync: false
+      - key: INWORLD_CHARACTER
+        sync: false
